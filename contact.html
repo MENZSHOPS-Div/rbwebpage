@@ -853,6 +853,85 @@ document.querySelectorAll('[id^="pkgModal"]').forEach(m=>{const car=document.get
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { busy = false; build(); }, 150); });
   build(); start();
 })();
+
+</script>
+<script>
+// ===== ส่งฟอร์มติดต่อไปยัง Google Apps Script =====
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyII5MKxoo0iW8B8Kv_aHsCMdNuSyiLbQ23VqtQZK_c0Sj0opvP9noRT0Vcb_kD-5Xs/exec';
+
+(function () {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  // ช่องกันบอท (ซ่อนจากผู้ใช้)
+  const hp = document.createElement('input');
+  hp.type = 'text'; hp.id = 'contactWebsite'; hp.tabIndex = -1; hp.autocomplete = 'off';
+  hp.setAttribute('aria-hidden', 'true');
+  hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+  form.appendChild(hp);
+
+  // กล่องแจ้ง error
+  const errBox = document.createElement('div');
+  errBox.id = 'contactErrorAlert';
+  errBox.className = 'alert alert-danger mt-3 d-none mb-0';
+  errBox.setAttribute('role', 'alert');
+  document.getElementById('contactSuccessAlert').after(errBox);
+})();
+
+async function handleContactSubmit(e) {
+  e.preventDefault();
+  const form   = e.target;
+  const btn    = form.querySelector('button[type="submit"]');
+  const okBox  = document.getElementById('contactSuccessAlert');
+  const errBox = document.getElementById('contactErrorAlert');
+  const val = id => (document.getElementById(id)?.value || '').trim();
+
+  okBox.classList.add('d-none');
+  errBox.classList.add('d-none');
+
+  const showError = msg => {
+    errBox.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>' + msg;
+    errBox.classList.remove('d-none');
+  };
+
+  // ตรวจเบอร์โทรเบื้องต้น
+  const phoneDigits = val('contactPhone').replace(/[^0-9]/g, '');
+  if (phoneDigits.length < 9 || phoneDigits.length > 10) {
+    showError('กรุณาระบุเบอร์โทรศัพท์ให้ถูกต้อง');
+    document.getElementById('contactPhone').focus();
+    return;
+  }
+
+  const data = new URLSearchParams({
+    name:    val('contactName'),
+    phone:   val('contactPhone'),
+    company: val('contactCompany'),
+    service: val('contactService'),
+    message: val('contactMessage'),
+    website: val('contactWebsite'),
+    page:    location.href
+  });
+
+  const originalHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>กำลังส่งข้อมูล...';
+
+  try {
+    const res  = await fetch(GAS_URL, { method: 'POST', body: data });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || 'send_failed');
+
+    okBox.classList.remove('d-none');
+    form.reset();
+    okBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (err) {
+    console.error(err);
+    showError('ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือโทร <a href="tel:0989202270" class="alert-link">098 920 2270</a>');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHTML;
+  }
+}
 </script>
 </body>
 </html>
