@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R&B Medical Laboratory Co., Ltd. | ศูนย์ตรวจสุขภาพครบวงจรและตรวจสุขภาพเคลื่อนที่</title>
+  <meta name="description" content="บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด บริการตรวจสุขภาพครบวงจร ตรวจสุขภาพเคลื่อนที่ประจำปี ให้เช่ารถเอกซเรย์ดิจิตอล และจัดหาบุคลากรทางการแพทย์">
+
+  <!-- Google Fonts: Prompt & Sarabun & Source Code Pro -->
+   <link href="img/logo.ico" rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+:root {
+      --rb-primary: #005C55;        /* Deep Sea-Teal */
+      --rb-teal: #0F766E;           /* Sea-Teal */
+      --rb-teal-light: #CCFBF1;
+      --rb-green: #006C4A;          /* Emerald Green */
+      --rb-green-accent: #059669;
+      --rb-green-soft: #ECFDF5;
+      --rb-gray-900: #0B1C30;
+      --rb-gray-700: #3E4947;
+      --rb-gray-500: #64748B;       /* Slate Gray */
+      --rb-gray-200: #D9E5E2;
+      --rb-gray-100: #F1F5F9;
+      --rb-surface: #F8FAFC;
+      --rb-white: #FFFFFF;
+      --rb-shadow-sm: 0 4px 12px rgba(11, 28, 48, 0.05);
+      --rb-shadow-md: 0 10px 30px rgba(15, 118, 110, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      color: var(--rb-gray-900);
+      background-color: var(--rb-surface);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading, .navbar-brand, .nav-link, .btn {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'Source Code Pro', monospace;
+    }
+
+    /* Top Utility Bar */
+    .top-utility-bar {
+      background-color: var(--rb-primary);
+      color: #E6FFFA;
+      font-size: 0.85rem;
+    }
+    .top-utility-bar a {
+      color: #E6FFFA;
+      text-decoration: none;
+      transition: opacity 0.18s ease-out;
+    }
+    .top-utility-bar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Navbar */
+    .rb-navbar {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--rb-gray-200);
+      box-shadow: var(--rb-shadow-sm);
+    }
+    .rb-navbar .nav-link {
+      color: var(--rb-gray-900);
+      font-weight: 500;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .rb-navbar .nav-link:hover,
+    .rb-navbar .nav-link.active {
+      color: var(--rb-teal);
+      background-color: rgba(15, 118, 110, 0.08);
+    }
+    .rb-navbar .dropdown-menu {
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 12px;
+      box-shadow: var(--rb-shadow-md);
+      padding: 0.5rem;
+      min-width: 320px;
+      max-width: 92vw;
+    }
+    .rb-navbar .dropdown-item {
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      white-space: normal;
+      line-height: 1.45;
+      color: var(--rb-gray-900);
+    }
+    .rb-navbar .dropdown-item:hover {
+      background-color: var(--rb-green-soft);
+      color: var(--rb-primary);
+    }
+
+    /* Buttons */
+    .btn-rb-primary {
+      background-color: var(--rb-teal);
+      border-color: var(--rb-teal);
+      color: #FFFFFF;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+      transition: all 0.18s ease-out;
+    }
+    .btn-rb-primary:hover {
+      background-color: var(--rb-primary);
+      border-color: var(--rb-primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .btn-rb-secondary {
+      background-color: var(--rb-green);
+      border-color: var(--rb-green);
+      color: #FFFFFF;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+    }
+    .btn-rb-secondary:hover {
+      background-color: #005238;
+      border-color: #005238;
+      color: #FFFFFF;
+    }
+    .btn-rb-outline {
+      background-color: transparent;
+      border: 1.5px solid var(--rb-teal);
+      color: var(--rb-teal);
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+    }
+    .btn-rb-outline:hover {
+      background-color: var(--rb-teal);
+      color: #FFFFFF;
+    }
+
+    /* Section Styling */
+    .section-padding {
+      padding: 72px 0;
+    }
+    @media (max-width: 767.98px) {
+      .section-padding {
+        padding: 48px 0;
+      }
+    }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--rb-teal-light);
+      color: var(--rb-primary);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-weight: 700;
+      color: var(--rb-gray-900);
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      color: var(--rb-gray-500);
+      max-width: 680px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 55%, #F1F5F9 100%);
+      border-bottom: 1px solid var(--rb-gray-200);
+      padding: 64px 0;
+    }
+    .hero-stat-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--rb-shadow-sm);
+    }
+
+    /* Image Placeholder Wrapper for img/xxx.png */
+    .img-slot {
+      position: relative;
+      background: linear-gradient(145deg, #E2E8F0 0%, #CCFBF1 100%);
+      border: 1.5px dashed #94A3B8;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-slot.is-fallback img {
+      display: none;
+    }
+    .img-slot-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--rb-primary);
+    }
+    .img-slot.is-fallback .img-slot-fallback {
+      display: flex;
+    }
+
+    /* Service Cards */
+    .service-card {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: var(--rb-shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--rb-shadow-md);
+    }
+    .service-card .img-slot {
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--rb-gray-200);
+      height: 210px;
+      min-height: 210px;
+    }
+
+    /* Special Packages Carousel */
+    .packages-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+    }
+    .package-carousel-card {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 24px;
+      box-shadow: var(--rb-shadow-md);
+      overflow: hidden;
+    }
+    .package-price-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rb-teal) 0%, var(--rb-green-accent) 100%);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.65rem;
+      padding: 8px 24px;
+      border-radius: 9999px;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+    .package-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 0.98rem;
+      color: var(--rb-gray-900);
+    }
+    .package-check-item i {
+      color: var(--rb-green-accent);
+      font-size: 1.1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .carousel-control-prev-rb,
+    .carousel-control-next-rb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      color: var(--rb-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--rb-shadow-sm);
+      transition: all 0.18s ease;
+    }
+    .carousel-control-prev-rb:hover,
+    .carousel-control-next-rb:hover {
+      background-color: var(--rb-teal);
+      color: #FFFFFF;
+      border-color: var(--rb-teal);
+    }
+
+    /* Checkup Process Steps */
+    .step-card {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 16px;
+      padding: 22px;
+      height: 100%;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .step-card:hover {
+      border-color: var(--rb-teal);
+      box-shadow: var(--rb-shadow-sm);
+    }
+    .step-number-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--rb-teal);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Pricing Table */
+    .pricing-table-wrapper {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--rb-shadow-sm);
+    }
+    .pricing-table thead th {
+      background-color: var(--rb-primary);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 500;
+      border: none;
+      padding: 14px 18px;
+    }
+    .pricing-table tbody td {
+      padding: 13px 18px;
+      vertical-align: middle;
+      border-color: var(--rb-gray-100);
+    }
+    .price-blank-cell {
+      border: 1.5px dashed #94A3B8;
+      background-color: #F8FAFC;
+      border-radius: 8px;
+      padding: 6px 14px;
+      color: var(--rb-gray-500);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      display: inline-block;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    /* Filter Pills */
+    .filter-pill-btn {
+      border: 1px solid var(--rb-gray-200);
+      background-color: var(--rb-white);
+      color: var(--rb-gray-700);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.18s ease;
+    }
+    .filter-pill-btn.active,
+    .filter-pill-btn:hover {
+      background-color: var(--rb-teal);
+      border-color: var(--rb-teal);
+      color: #FFFFFF;
+    }
+
+    /* Footer & Sitemap */
+    .rb-footer {
+      background-color: var(--rb-gray-900);
+      color: #CBD5E1;
+      padding: 60px 0 28px;
+    }
+    .rb-footer h5 {
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+    .rb-footer a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 0.94rem;
+      display: inline-block;
+      padding: 3px 0;
+      transition: color 0.18s ease;
+    }
+    .rb-footer a:hover {
+      color: #5EEAD4;
+    }
+
+/* ===== Page header (inner pages) ===== */
+.page-header{padding:3rem 0 2.5rem;background:linear-gradient(135deg,var(--rb-surface),#fff);border-bottom:1px solid #D9E5E2}
+.page-header .breadcrumb a{color:var(--rb-teal);text-decoration:none}
+/* ===== Package carousel: image card -> modal ===== */
+.pkg-carousel-inner{max-width:560px;margin:0 auto}
+.pkg-slide-card{background:#fff;border:1px solid #D9E5E2;border-radius:1.25rem;padding:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pkg-slide-card:hover,.pkg-slide-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,118,110,.15);outline:none}
+.pkg-slide-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem .25rem 0}
+.pkg-slide-more{flex-shrink:0;font-size:.85rem;font-weight:600;color:var(--rb-teal);white-space:nowrap}
+.pkg-modal{border-radius:1.25rem;border:0}
+/* ===== Map ===== */
+.map-frame{position:relative;border-radius:1.25rem;overflow:hidden;border:1px solid #D9E5E2;aspect-ratio:16/7;min-height:320px}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .img-size-tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.2rem .7rem;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid #94A3B8;color:var(--rb-primary)}
+    /* ===== Mobile typography (≤ 767px) ===== */
+    @media (max-width: 767.98px) {
+      html { font-size: 15px; }
+      body { line-height: 1.6; }
+      h1, .h1, .display-5 { font-size: 1.55rem !important; }
+      h2, .h2, .section-title { font-size: 1.3rem !important; }
+      h3, .h3 { font-size: 1.12rem !important; }
+      h4, .h4, h5, .h5 { font-size: 1rem !important; }
+      .lead, p.lead { font-size: 0.98rem !important; }
+      .section-badge { font-size: 0.75rem; }
+      .btn-lg { font-size: 0.95rem; padding: .6rem 1.1rem; }
+      .package-price-pill { font-size: 1.15rem; }
+      .pricing-table { font-size: 0.85rem; }
+      .rb-footer { font-size: 0.88rem; }
+      /* headings stay on one line; script shrinks them to fit */
+      .fit-one-line { white-space: nowrap; overflow: hidden; text-overflow: clip; max-width: 100%; }
+      .h-sub { display: block; font-size: .82em; font-weight: 600; color: var(--rb-gray-700); margin-top: .15rem; }
+      .pkg-slide-caption { flex-direction: column; align-items: flex-start; gap: .4rem; }
+    }
+    @media (max-width: 380px) {
+      html { font-size: 14px; }
+    }
+    /* ===== Package slider (multi-card, auto) ===== */
+    .pkg-slider{position:relative;padding:0 60px}
+    .pkg-viewport{overflow:hidden;touch-action:pan-y}
+    .pkg-track{display:flex;transition:transform .6s cubic-bezier(.22,.61,.36,1);will-change:transform}
+    .pkg-slide{flex:0 0 33.3333%;padding:.6rem .7rem;box-sizing:border-box}
+    .pkg-slide .pkg-slide-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column}
+    .pkg-slide .img-slot{height:auto!important;min-height:0;aspect-ratio:1100/750}
+    .pkg-slide .pkg-slide-caption{flex:1;align-items:flex-start}
+    .pkg-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+    .pkg-nav.pkg-prev{left:0}.pkg-nav.pkg-next{right:0}
+    .pkg-dots{display:flex;justify-content:center;gap:8px;margin-top:1rem}
+    .pkg-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#CBD5E1;transition:all .25s}
+    .pkg-dots button.active{width:26px;background:var(--rb-teal)}
+    .pkg-soon{cursor:default}
+    .pkg-soon:hover{transform:none;box-shadow:none}
+    .pkg-soon .img-slot{flex-direction:column;color:var(--rb-primary);text-align:center;padding:1rem}
+    .pkg-soon .soon-title{font-family:'Prompt',sans-serif;font-weight:600;font-size:1.05rem;margin-top:.4rem}
+    .pkg-soon .soon-badge{display:inline-block;margin-top:.5rem;font-size:.75rem;font-weight:600;padding:.15rem .7rem;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid #94A3B8}
+    .skel{display:block;height:.75rem;border-radius:6px;background:linear-gradient(90deg,#E2E8F0 25%,#F1F5F9 50%,#E2E8F0 75%);background-size:200% 100%;animation:skel 1.4s linear infinite}
+    @keyframes skel{to{background-position:-200% 0}}
+    @media (max-width:991.98px){.pkg-slide{flex-basis:50%}}
+    @media (max-width:767.98px){.pkg-slide{flex-basis:100%}.pkg-slider{padding:0 44px}.pkg-nav{width:36px!important;height:36px!important}}
+    @media (max-width:420px){.pkg-slider{padding:0}.pkg-nav{display:none!important}}
+    @media (prefers-reduced-motion:reduce){.pkg-track{transition:none}.skel{animation:none}}
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar (PC) -->
+  <div class="top-utility-bar py-2 d-none d-lg-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-geo-alt-fill me-1"></i> ปทุมธานี (รังสิต-คลอง 4) และบริการเคลื่อนที่ทั่วประเทศ</span>
+        <a href="mailto:rbhealthcare@hotmail.com"><i class="bi bi-envelope-fill me-1"></i> rbhealthcare@hotmail.com</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tel:0989202270" class="fw-semibold font-mono-code"><i class="bi bi-telephone-fill me-1"></i> 098 920 2270</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg rb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <div class="d-flex align-items-center justify-content-center rounded-3 bg-light" style="width:44px;height:44px;overflow:hidden;border:1px solid #D9E5E2;">
+          <!-- รูป img/logo.png : ขนาดแนะนำ 200 × 200 px (สี่เหลี่ยมจัตุรัส พื้นหลังโปร่งใส แสดงจริง 44×44) -->
+          <img src="img/logo.png" alt="R&B Medical Laboratory Logo" class="w-100 h-100 object-fit-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="d-none align-items-center justify-content-center w-100 h-100 fw-bold" style="color:#0F766E;font-size:1.1rem;">R&amp;B</span>
+        </div>
+        <div class="lh-sm">
+          <div class="fw-bold text-dark" style="font-size:1rem;">R&amp;B Medical Laboratory</div>
+          <div class="text-secondary d-none d-sm-block" style="font-size:0.75rem;">บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">เกี่ยวกับเรา</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="service.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              บริการ
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item fw-semibold" href="service.html"><i class="bi bi-grid me-2 text-success"></i>บริการทั้งหมด</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="service.html#service-1"><i class="bi bi-hospital me-2 text-success"></i>1. บริการตรวจสุขภาพครบวงจร</a></li>
+              <li><a class="dropdown-item" href="service.html#service-2"><i class="bi bi-truck me-2 text-success"></i>2. บริการตรวจสุขภาพเคลื่อนที่ (ประจำปีบริษัท/หน่วยงาน)</a></li>
+              <li><a class="dropdown-item" href="service.html#service-3"><i class="bi bi-lungs me-2 text-success"></i>3. บริการให้เช่ารถเอกซเรย์ระบบดิจิตอลเคลื่อนที่ และอุปกรณ์ชีวอนามัย</a></li>
+              <li><a class="dropdown-item" href="service.html#service-4"><i class="bi bi-people me-2 text-success"></i>4. บริการจัดหาเจ้าหน้าที่และบุคลากรทางการแพทย์ประจำจุดตรวจ</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="price.html">อัตราค่าตรวจ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">ติดต่อเรา</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="tel:0989202270" class="btn btn-rb-primary w-100 w-lg-auto">
+              <i class="bi bi-telephone-outbound me-1"></i> โทร 098 920 2270
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <span class="section-badge">
+            <i class="bi bi-shield-check"></i> ศูนย์ตรวจสุขภาพและห้องปฏิบัติการทางการแพทย์
+          </span>
+          <h1 class="display-5 fw-bold mb-3" style="color: var(--rb-gray-900); line-height: 1.25;">
+            บริการตรวจสุขภาพครบวงจร<br>
+            <span style="color: var(--rb-teal);">และหน่วยตรวจสุขภาพเคลื่อนที่</span>
+          </h1>
+          <p class="lead mb-4" style="color: var(--rb-gray-700); font-size: 1.1rem;">
+            <strong>บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด</strong> (R&amp;B Medical Laboratory Co., Ltd.)
+            ให้บริการตรวจสุขภาพประจำปีองค์กร รถเอกซเรย์ระบบดิจิตอลเคลื่อนที่ อุปกรณ์ตรวจชีวอนามัย และทีมบุคลากรทางการแพทย์มืออาชีพ
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="index.html#packages" class="btn btn-rb-primary btn-lg">
+              <i class="bi bi-stars me-1"></i> ดูแพคเกจพิเศษ
+            </a>
+            <a href="price.html" class="btn btn-rb-outline btn-lg">
+              <i class="bi bi-table me-1"></i> อัตราค่าตรวจทั้งหมด
+            </a>
+          </div>
+          <div class="row g-3 pt-2">
+            <div class="col-6 col-sm-4">
+              <div class="hero-stat-card">
+                <div class="fw-bold fs-5" style="color: var(--rb-teal);">4 บริการหลัก</div>
+                <div class="small text-secondary">ครบวงจรในที่เดียว</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4">
+              <div class="hero-stat-card">
+                <div class="fw-bold fs-5" style="color: var(--rb-green);">10 จุดตรวจ</div>
+                <div class="small text-secondary">เป็นระบบ รวดเร็ว</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="hero-stat-card">
+                <div class="fw-bold fs-5" style="color: var(--rb-gray-900);">Digital X-Ray</div>
+                <div class="small text-secondary">รถเอกซเรย์เคลื่อนที่</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="img-slot shadow-sm" style="height: 400px;">
+            <!-- รูป img/hero-banner.png : ขนาดแนะนำ 1280 × 800 px (สัดส่วน 16:10 แสดงจริงประมาณ 636×400) -->
+            <img src="img/hero-banner.png" alt="ศูนย์ตรวจสุขภาพ R&B Medical Laboratory"
+                 onerror="this.parentElement.classList.add('is-fallback');">
+            <div class="img-slot-fallback">
+              <i class="bi bi-heart-pulse-fill fs-1 mb-2"></i>
+              <div class="fw-semibold font-heading">พื้นที่รูปภาพหลัก (Hero Banner)</div>
+              <div class="small font-mono-code text-secondary mt-1">img/hero-banner.png</div>
+              <div class="img-size-tag mt-2">ขนาดแนะนำ 1280 × 800 px</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding packages-section" id="packages">
+<div class="container">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+<div>
+<span class="section-badge"><i class="bi bi-award-fill"></i> แพคเกจพิเศษ</span>
+<h2 class="section-title h2 mb-1">แพคเกจตรวจสุขภาพพิเศษ (Special Packages)</h2>
+<p class="text-secondary mb-0">เลือกชมแพคเกจยอดนิยมสำหรับผู้สมัครงาน วัยทำงาน 30 ปีขึ้นไป และงานในสถานที่อับอากาศ</p>
+</div>
+
+</div>
+<div class="pkg-slider" id="pkgSlider" aria-roledescription="carousel" aria-label="แพคเกจตรวจสุขภาพพิเศษ">
+  <button type="button" class="pkg-nav pkg-prev carousel-control-prev-rb" aria-label="ก่อนหน้า"><i class="bi bi-chevron-left"></i></button>
+  <div class="pkg-viewport"><div class="pkg-track">
+<div class="pkg-slide"><div aria-label="ดูรายละเอียด แพคเกจตรวจสุขภาพ ก่อนเข้าทำงาน" class="pkg-slide-card" data-bs-target="#pkgModal1" data-bs-toggle="modal" role="button" tabindex="0">
+<div class="img-slot">
+<!-- ขนาดภาพแนะนำ 1100 × 750 px --><img alt="แพคเกจตรวจสุขภาพ ก่อนเข้าทำงาน 490 บาท" onerror="this.parentElement.classList.add('is-fallback');" src="img/package-pre-employment.png"/>
+<div class="img-slot-fallback">
+<i class="bi bi-person-badge fs-1 mb-2"></i>
+<div class="fw-semibold font-heading">ภาพแพคเกจก่อนเข้าทำงาน</div>
+<div class="small font-mono-code mt-1">img/package-pre-employment.png</div>
+<div class="img-size-tag mt-2">ขนาดแนะนำ 1100 × 750 px</div>
+</div>
+</div>
+<div class="pkg-slide-caption"><div><div class="fw-bold">แพคเกจตรวจสุขภาพ ก่อนเข้าทำงาน</div><div class="small text-secondary">ก่อนเข้าทำงาน (490.-)</div></div>
+<span class="pkg-slide-more">ดูรายละเอียด <i class="bi bi-arrows-angle-expand"></i></span></div></div></div><div class="pkg-slide"><div aria-label="ดูรายละเอียด แพคเกจตรวจสุขภาพ สำหรับผู้ที่มีอายุ 30 ปีขึ้นไป" class="pkg-slide-card" data-bs-target="#pkgModal2" data-bs-toggle="modal" role="button" tabindex="0">
+<div class="img-slot">
+<!-- ขนาดภาพแนะนำ 1100 × 750 px --><img alt="แพคเกจตรวจสุขภาพ สำหรับผู้ที่มีอายุ 30 ปีขึ้นไป 15 รายการ" onerror="this.parentElement.classList.add('is-fallback');" src="img/package-30plus.png"/>
+<div class="img-slot-fallback">
+<i class="bi bi-clipboard2-pulse fs-1 mb-2"></i>
+<div class="fw-semibold font-heading">ภาพแพคเกจอายุ 30 ปีขึ้นไป</div>
+<div class="small font-mono-code mt-1">img/package-30plus.png</div>
+<div class="img-size-tag mt-2">ขนาดแนะนำ 1100 × 750 px</div>
+</div>
+</div>
+<div class="pkg-slide-caption"><div><div class="fw-bold">แพคเกจตรวจสุขภาพ สำหรับผู้ที่มีอายุ 30 ปีขึ้นไป</div><div class="small text-secondary">อายุ 30 ปีขึ้นไป 15 รายการ (1,250.-)</div></div>
+<span class="pkg-slide-more">ดูรายละเอียด <i class="bi bi-arrows-angle-expand"></i></span></div></div></div><div class="pkg-slide"><div aria-label="ดูรายละเอียด แพคเกจตรวจสุขภาพ สำหรับผู้ทำงานในสถานที่อับอากาศ" class="pkg-slide-card" data-bs-target="#pkgModal3" data-bs-toggle="modal" role="button" tabindex="0">
+<div class="img-slot">
+<!-- ขนาดภาพแนะนำ 1100 × 750 px --><img alt="แพคเกจตรวจสุขภาพ สำหรับผู้ทำงานในสถานที่อับอากาศ" onerror="this.parentElement.classList.add('is-fallback');" src="img/package-confined-space.png"/>
+<div class="img-slot-fallback">
+<i class="bi bi-shield-exclamation fs-1 mb-2"></i>
+<div class="fw-semibold font-heading">ภาพแพคเกจสถานที่อับอากาศ</div>
+<div class="small font-mono-code mt-1">img/package-confined-space.png</div>
+<div class="img-size-tag mt-2">ขนาดแนะนำ 1100 × 750 px</div>
+</div>
+</div>
+<div class="pkg-slide-caption"><div><div class="fw-bold">แพคเกจตรวจสุขภาพ สำหรับผู้ทำงานในสถานที่อับอากาศ</div><div class="small text-secondary">สถานที่อับอากาศ (1,200.- / 1,300.-)</div></div>
+<span class="pkg-slide-more">ดูรายละเอียด <i class="bi bi-arrows-angle-expand"></i></span></div></div></div><div class="pkg-slide"><div class="pkg-slide-card pkg-soon" aria-label="แพคเกจพิเศษเร็วๆ นี้">
+  <!-- กล่องสำรองไว้สำหรับแพคเกจใหม่ (ขนาดภาพแนะนำ 1100 × 750 px) -->
+  <div class="img-slot">
+    <i class="bi bi-stars fs-1"></i>
+    <div class="soon-title">พบแพคเกจพิเศษเร็วๆ นี้</div>
+    <span class="soon-badge">Coming Soon</span>
+  </div>
+  <div class="pkg-slide-caption"><div class="w-100">
+    <span class="skel mb-2" style="width:85%"></span>
+    <span class="skel" style="width:55%"></span>
+  </div></div>
+</div></div><div class="pkg-slide"><div class="pkg-slide-card pkg-soon" aria-label="แพคเกจพิเศษเร็วๆ นี้">
+  <!-- กล่องสำรองไว้สำหรับแพคเกจใหม่ (ขนาดภาพแนะนำ 1100 × 750 px) -->
+  <div class="img-slot">
+    <i class="bi bi-stars fs-1"></i>
+    <div class="soon-title">พบแพคเกจพิเศษเร็วๆ นี้</div>
+    <span class="soon-badge">Coming Soon</span>
+  </div>
+  <div class="pkg-slide-caption"><div class="w-100">
+    <span class="skel mb-2" style="width:85%"></span>
+    <span class="skel" style="width:55%"></span>
+  </div></div>
+</div></div><div class="pkg-slide"><div class="pkg-slide-card pkg-soon" aria-label="แพคเกจพิเศษเร็วๆ นี้">
+  <!-- กล่องสำรองไว้สำหรับแพคเกจใหม่ (ขนาดภาพแนะนำ 1100 × 750 px) -->
+  <div class="img-slot">
+    <i class="bi bi-stars fs-1"></i>
+    <div class="soon-title">พบแพคเกจพิเศษเร็วๆ นี้</div>
+    <span class="soon-badge">Coming Soon</span>
+  </div>
+  <div class="pkg-slide-caption"><div class="w-100">
+    <span class="skel mb-2" style="width:85%"></span>
+    <span class="skel" style="width:55%"></span>
+  </div></div>
+</div></div>
+  </div></div>
+  <button type="button" class="pkg-nav pkg-next carousel-control-next-rb" aria-label="ถัดไป"><i class="bi bi-chevron-right"></i></button>
+  <div class="pkg-dots"></div>
+</div>
+</div>
+</section>
+<div class="modal fade" id="pkgModal1" tabindex="-1" aria-labelledby="pkgModalLabel1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content pkg-modal">
+    <div class="modal-header border-0 pb-0"><span class="visually-hidden" id="pkgModalLabel1">แพคเกจตรวจสุขภาพ ก่อนเข้าทำงาน</span>
+      <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+    <div class="modal-body px-4 px-lg-5 pb-5 pt-0">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+<div>
+<span class="badge bg-success-subtle text-success mb-2">แพคเกจแนะนำสำหรับสมัครงาน</span>
+<h3 class="h3 fw-bold mb-0">แพคเกจตรวจสุขภาพ ก่อนเข้าทำงาน</h3>
+</div>
+<div class="package-price-pill">490.-</div>
+</div>
+<hr class="my-3"/>
+<div class="row g-2 mb-4">
+<div class="col-12">
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>ตรวจตาบอดสี (Color Blindness Test)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>ตรวจสารเสพติด (Amphetamine Test)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>ตรวจร่างกายโดยแพทย์ (Physical Exam)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>ใบรับรองแพทย์ 5 โรค (Medical Certificate)</span></div>
+</div>
+</div>
+<div class="d-flex flex-wrap align-items-center gap-3">
+<a class="btn btn-rb-primary" href="contact.html?service=%E0%B9%81%E0%B8%9E%E0%B8%84%E0%B9%80%E0%B8%81%E0%B8%88%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99%20%28490.-%29">
+                      จองแพคเกจนี้ <i class="bi bi-calendar-check ms-1"></i>
+</a>
+<span class="small text-secondary"><i class="bi bi-telephone me-1"></i> สอบถามเพิ่มเติม 098 920 2270</span>
+</div>
+</div>
+  </div></div></div>
+<div class="modal fade" id="pkgModal2" tabindex="-1" aria-labelledby="pkgModalLabel2" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content pkg-modal">
+    <div class="modal-header border-0 pb-0"><span class="visually-hidden" id="pkgModalLabel2">แพคเกจตรวจสุขภาพ สำหรับผู้ที่มีอายุ 30 ปีขึ้นไป</span>
+      <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+    <div class="modal-body px-4 px-lg-5 pb-5 pt-0">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+<div>
+<span class="badge bg-info-subtle text-info-emphasis mb-2">15 รายการตรวจแบบละเอียด</span>
+<h3 class="h3 fw-bold mb-0">แพคเกจตรวจสุขภาพ สำหรับผู้ที่มีอายุ 30 ปีขึ้นไป</h3>
+</div>
+<div class="text-end">
+<div class="package-price-pill">1,250.-</div>
+<div class="small text-secondary mt-1 fw-semibold">**ราคาเหมา / 1 ราย</div>
+</div>
+</div>
+<hr class="my-3"/>
+<div class="row g-1 mb-4">
+<div class="col-md-6">
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>1. ตรวจหาสารบ่งชี้มะเร็ง ทางเดินอาหาร, ลำไส้</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>2. ตรวจหาภูมิคุ้มกันไวรัสตับอักเสบบี</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>3. ตรวจความสมบูรณ์ของเม็ดเลือด (CBC)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>4. ตรวจหาไขมันสะสม (Cholesterol)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>5. ตรวจระดับไขมันดี (HDL)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>6. ตรวจระดับไขมันเสีย (LDL)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>7. ตรวจปริมาณไตรกลีไซด์ในเลือด (Triglyceride)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>8. บ่งชี้ความผิดปกติของเซลล์ตับ (Gramma HCG)</span></div>
+</div>
+<div class="col-md-6">
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>9. การทำงานของตับ (SGPT / ALT)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>10. การทำงานของไต (BUN)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>11. ปริมาณของเสียในเลือด (Creatinin)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>12. ค่าไหลเวียนของกระแสเลือดในไต (EGFR)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>13. ตรวจปัสสาวะทั่วไปแบบสมบูรณ์ (Urine Analysis)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>14. เอ็กซเรย์ปอดและทรวงอก (Chest X Ray)</span></div>
+<div class="package-check-item"><i class="bi bi-check-circle-fill"></i><span>15. ปริมาณกรดยูริค (Uric Acid)</span></div>
+</div>
+</div>
+<a class="btn btn-rb-primary" href="contact.html?service=%E0%B9%81%E0%B8%9E%E0%B8%84%E0%B9%80%E0%B8%81%E0%B8%88%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%A1%E0%B8%B5%E0%B8%AD%E0%B8%B2%E0%B8%A2%E0%B8%B8%2030%20%E0%B8%9B%E0%B8%B5%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B9%84%E0%B8%9B%20%281%2C250.-%29">
+                    จองแพคเกจนี้ <i class="bi bi-calendar-check ms-1"></i>
+</a>
+</div>
+  </div></div></div>
+<div class="modal fade" id="pkgModal3" tabindex="-1" aria-labelledby="pkgModalLabel3" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content pkg-modal">
+    <div class="modal-header border-0 pb-0"><span class="visually-hidden" id="pkgModalLabel3">แพคเกจตรวจสุขภาพ สำหรับผู้ทำงานในสถานที่อับอากาศ</span>
+      <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+    <div class="modal-body px-4 px-lg-5 pb-5 pt-0">
+<div class="mb-3">
+<span class="badge bg-warning-subtle text-warning-emphasis mb-2">อาชีวอนามัยและความปลอดภัย</span>
+<h3 class="h3 fw-bold mb-1">แพคเกจตรวจสุขภาพ สำหรับผู้ทำงานในสถานที่อับอากาศ</h3>
+<div class="small text-secondary fw-semibold">**ราคาเหมา / 1 ราย</div>
+</div>
+<div class="row g-3 mb-4">
+<!-- ผู้ชาย -->
+<div class="col-md-6">
+<div class="p-3 rounded-4 border h-100" style="background-color: #FFFBEB; border-color: #FDE68A !important;">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<span class="fw-bold fs-5 text-dark"><i class="bi bi-gender-male me-1 text-warning"></i> ผู้ชาย</span>
+<span class="badge rounded-pill text-bg-warning fs-6 px-3 py-2">1,200.-</span>
+</div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>เอ็กซเรย์ทรวงอก (Chest X Ray)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจระดับน้ำตาลในเลือด (FBS)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจความสมบูรณ์ของเม็ดเลือด (CBC)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ทดสอบสมรรถภาพปอด (Lung Spirometry)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจคลื่นไฟฟ้าหัวใจ (EKG)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ทดสอบการมองเห็นด้านชีวอนามัย (OCC Vision Test)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจร่างกายโดยแพทย์ (Physical Exam)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ใบรับรองแพทย์ (Medical Certificate)</span></div>
+</div>
+</div>
+<!-- ผู้หญิง -->
+<div class="col-md-6">
+<div class="p-3 rounded-4 border h-100" style="background-color: #ECFEFF; border-color: #A5F3FC !important;">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<span class="fw-bold fs-5 text-dark"><i class="bi bi-gender-female me-1 text-info"></i> ผู้หญิง</span>
+<span class="badge rounded-pill text-bg-info fs-6 px-3 py-2 text-white">1,300.-</span>
+</div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>เอ็กซเรย์ทรวงอก (Chest X Ray)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจระดับน้ำตาลในเลือด (FBS)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจความสมบูรณ์ของเม็ดเลือด (CBC)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ทดสอบสมรรถภาพปอด (Lung Spirometry)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจคลื่นไฟฟ้าหัวใจ (EKG)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ทดสอบการมองเห็นด้านชีวอนามัย (OCC Vision Test)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ตรวจร่างกายโดยแพทย์ (Physical Exam)</span></div>
+<div class="package-check-item small"><i class="bi bi-check-circle-fill"></i><span>ใบรับรองแพทย์ (Medical Certificate)</span></div>
+<div class="package-check-item small fw-semibold"><i class="bi bi-plus-circle-fill"></i><span>ตรวจการตั้งครรภ์ (Pregnancy Test)</span></div>
+</div>
+</div>
+</div>
+<a class="btn btn-rb-primary" href="contact.html?service=%E0%B9%81%E0%B8%9E%E0%B8%84%E0%B9%80%E0%B8%81%E0%B8%88%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%99%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AD%E0%B8%B1%E0%B8%9A%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A8">
+                    จองแพคเกจสถานที่อับอากาศ <i class="bi bi-calendar-check ms-1"></i>
+</a>
+</div>
+  </div></div></div>
+
+  <footer id="sitemap" class="rb-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+        <div class="col-lg-4">
+          <h5 class="mb-2">R&amp;B Medical Laboratory Co., Ltd.</h5>
+          <p class="small mb-3" style="color: #94A3B8;">
+            บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด<br>
+            ศูนย์ตรวจสุขภาพครบวงจร หน่วยตรวจสุขภาพเคลื่อนที่ รถเอกซเรย์ระบบดิจิตอล และจัดหาบุคลากรทางการแพทย์
+          </p>
+          <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-info"></i>125/39 หมู่บ้าน ศุภาลัยพาร์ควิลล์ รังสิต-คลอง4 หมู่ที่ 3 ต.บึงยี่โถ อ.ธัญบุรี จ.ปทุมธานี 12130</p>
+          <p class="small mb-1"><i class="bi bi-telephone me-2 text-info"></i><a href="tel:0989202270" class="p-0">098 920 2270</a></p>
+          <p class="small mb-0"><i class="bi bi-envelope me-2 text-info"></i><a href="mailto:rbhealthcare@hotmail.com" class="p-0">rbhealthcare@hotmail.com</a></p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h5>แผนผังเว็บไซต์</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="index.html">หน้าแรก (Home)</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+            <li><a href="index.html#packages">แพคเกจพิเศษ</a></li>
+            <li><a href="about.html#process">ขั้นตอนการตรวจ 10 จุด</a></li>
+            <li><a href="price.html">อัตราค่าตรวจทั้งหมด</a></li>
+            <li><a href="contact.html">ติดต่อเรา</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h5>บริการของเรา</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="service.html#service-1">1. บริการตรวจสุขภาพครบวงจร</a></li>
+            <li><a href="service.html#service-2">2. บริการตรวจสุขภาพเคลื่อนที่</a></li>
+            <li><a href="service.html#service-3">3. ให้เช่ารถเอกซเรย์ดิจิตอลและอุปกรณ์ชีวอนามัย</a></li>
+            <li><a href="service.html#service-4">4. จัดหาบุคลากรทางการแพทย์ประจำจุดตรวจ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h5>แพคเกจแนะนำ</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="index.html#packages">แพคเกจก่อนเข้าทำงาน (490.-)</a></li>
+            <li><a href="index.html#packages">แพคเกจผู้มีอายุ 30 ปีขึ้นไป (1,250.-)</a></li>
+            <li><a href="index.html#packages">แพคเกจสถานที่อับอากาศ (1,200.- / 1,300.-)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small" style="color: #94A3B8;">
+        <div>&copy; 2026 R&amp;B Medical Laboratory Co., Ltd. สงวนลิขสิทธิ์</div>
+        <div>บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+// Sync package quick-selector pills with carousel slide
+    function setActivePkgPill(btn) {
+      document.querySelectorAll('[data-bs-target="#specialPackagesCarousel"].filter-pill-btn')
+        .forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const pkgCarouselEl = document.getElementById('specialPackagesCarousel');
+    if (pkgCarouselEl) {
+      pkgCarouselEl.addEventListener('slid.bs.carousel', function (event) {
+        const pills = document.querySelectorAll('[data-bs-target="#specialPackagesCarousel"].filter-pill-btn');
+        pills.forEach((pill, idx) => {
+          pill.classList.toggle('active', idx === event.to);
+        });
+      });
+    }
+
+    // Filter & Search Pricing Table
+    let currentCategory = 'all';
+
+    function filterPricing(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('#pricing .filter-pill-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      applyPricingFilters();
+    }
+
+    function searchPricingTable() {
+      applyPricingFilters();
+    }
+
+    function applyPricingFilters() {
+      const query = (document.getElementById('pricingSearchInput').value || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('#pricingTable tbody tr');
+      rows.forEach(row => {
+        const cat = row.getAttribute('data-category');
+        const text = row.innerText.toLowerCase();
+        const matchCategory = currentCategory === 'all' || cat === currentCategory;
+        const matchSearch = !query || text.includes(query);
+        row.style.display = (matchCategory && matchSearch) ? '' : 'none';
+      });
+    }
+
+    // Pre-select service in contact form
+    function selectServiceInquiry(serviceName) {
+      const select = document.getElementById('contactService');
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === serviceName) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    // Contact form submission
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('contactSuccessAlert');
+      alertBox.classList.remove('d-none');
+      e.target.reset();
+    }
+
+// Pre-select service from ?service= on contact page
+(function(){const s=new URLSearchParams(location.search).get('service');if(s)selectServiceInquiry(s);})();
+// Open package modal with Enter/Space on the carousel card
+document.querySelectorAll('.pkg-slide-card').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}}));
+// Pause carousel while a package modal is open
+document.querySelectorAll('[id^="pkgModal"]').forEach(m=>{const car=document.getElementById('specialPackagesCarousel');
+ m.addEventListener('show.bs.modal',()=>car&&bootstrap.Carousel.getOrCreateInstance(car).pause());
+ m.addEventListener('hidden.bs.modal',()=>car&&bootstrap.Carousel.getOrCreateInstance(car).cycle());});
+
+  
+// ===== Mobile: shrink headings so each line fits on one line =====
+(function(){
+  const mq = window.matchMedia('(max-width: 767.98px)');
+  const SEL = 'h1, h2, h3, h4, .section-title';
+  const MIN = 11; // px
+  function fit(el){
+    el.style.fontSize = '';
+    if (!mq.matches) { el.classList.remove('fit-one-line'); return; }
+    el.classList.add('fit-one-line');
+    if (!el.offsetParent) return;                      // hidden (e.g. closed modal)
+    const box = el.closest('.container, .modal-body, .pkg-slide-card') || el.parentElement;
+    const cs = getComputedStyle(box);
+    const avail = () => box.getBoundingClientRect().right - parseFloat(cs.paddingRight) - el.getBoundingClientRect().left;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > Math.min(el.clientWidth || Infinity, avail()) + 1 && size > MIN) {
+      size -= 0.5; el.style.setProperty('font-size', size + 'px', 'important');
+    }
+  }
+  function fitAll(root){ (root || document).querySelectorAll(SEL).forEach(el => { if (!el.closest('footer')) fit(el); }); }
+  let t; const later = () => { clearTimeout(t); t = setTimeout(() => fitAll(), 120); };
+  window.addEventListener('load', () => fitAll());
+  window.addEventListener('resize', later);
+  mq.addEventListener ? mq.addEventListener('change', later) : mq.addListener(later);
+  document.addEventListener('shown.bs.modal', e => fitAll(e.target));
+  document.addEventListener('slid.bs.carousel', e => fitAll(e.target));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitAll());
+})();
+
+// ===== Package slider: 3 / 2 / 1 cards per view, infinite, autoplay =====
+(function(){
+  const root = document.getElementById('pkgSlider'); if (!root) return;
+  const vp = root.querySelector('.pkg-viewport'), track = root.querySelector('.pkg-track');
+  const dotsBox = root.querySelector('.pkg-dots');
+  const originals = [...track.children]; const n = originals.length;
+  const DELAY = 3500; let per = 0, idx = 0, timer = null, paused = false, busy = false;
+  const perView = () => innerWidth >= 992 ? 3 : innerWidth >= 768 ? 2 : 1;
+  originals.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'ไปกล่องที่ ' + (i + 1)); b.onclick = () => { go(per + i); restart(); }; dotsBox.appendChild(b); });
+  function clone(el){ const c = el.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden','true'); c.querySelectorAll('[tabindex]').forEach(x => x.setAttribute('tabindex','-1')); return c; }
+  function build(){
+    const p = perView(); if (p === per) return; per = p;
+    track.querySelectorAll('.is-clone').forEach(c => c.remove());
+    originals.slice(-per).reverse().forEach(el => track.prepend(clone(el)));
+    originals.slice(0, per).forEach(el => track.append(clone(el)));
+    idx = per; place(false);
+  }
+  function place(anim){
+    track.style.transition = anim ? '' : 'none';
+    track.style.transform = 'translateX(' + (-idx * 100 / per) + '%)';
+    if (!anim) { track.offsetHeight; track.style.transition = ''; }
+    const real = ((idx - per) % n + n) % n;
+    [...dotsBox.children].forEach((d, i) => d.classList.toggle('active', i === real));
+  }
+  function go(i){ if (busy) return; busy = true; idx = i; place(true); }
+  track.addEventListener('transitionend', e => {
+    if (e.target !== track) return;
+    if (idx >= n + per) { idx -= n; place(false); }
+    else if (idx < per) { idx += n; place(false); }
+    busy = false;
+  });
+  const next = () => go(idx + 1), prev = () => go(idx - 1);
+  function start(){ stop(); if (!paused) timer = setInterval(next, DELAY); }
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){ start(); }
+  root.querySelector('.pkg-next').onclick = () => { next(); restart(); };
+  root.querySelector('.pkg-prev').onclick = () => { prev(); restart(); };
+  // pause on hover (desktop) / modal open / tab hidden
+  root.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { paused = true; stop(); } });
+  root.addEventListener('mouseleave', () => { paused = false; start(); });
+  document.addEventListener('show.bs.modal', () => { paused = true; stop(); });
+  document.addEventListener('hidden.bs.modal', () => { paused = false; start(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  // swipe
+  let x0 = null;
+  vp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; stop(); }, {passive:true});
+  vp.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); x0 = null; start(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { busy = false; build(); }, 150); });
+  build(); start();
+})();
+</script>
+</body>
+</html>
