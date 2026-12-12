@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ข้อควรรู้ | R&B Medical Laboratory Co., Ltd. | ศูนย์ตรวจสุขภาพครบวงจรและตรวจสุขภาพเคลื่อนที่</title>
+  <meta name="description" content="บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด บริการตรวจสุขภาพครบวงจร ตรวจสุขภาพเคลื่อนที่ประจำปี ให้เช่ารถเอกซเรย์ดิจิตอล และจัดหาบุคลากรทางการแพทย์">
+
+  <!-- Google Fonts: Prompt & Sarabun & Source Code Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+:root {
+      --rb-primary: #005C55;        /* Deep Sea-Teal */
+      --rb-teal: #0F766E;           /* Sea-Teal */
+      --rb-teal-light: #CCFBF1;
+      --rb-green: #006C4A;          /* Emerald Green */
+      --rb-green-accent: #059669;
+      --rb-green-soft: #ECFDF5;
+      --rb-gray-900: #0B1C30;
+      --rb-gray-700: #3E4947;
+      --rb-gray-500: #64748B;       /* Slate Gray */
+      --rb-gray-200: #D9E5E2;
+      --rb-gray-100: #F1F5F9;
+      --rb-surface: #F8FAFC;
+      --rb-white: #FFFFFF;
+      --rb-shadow-sm: 0 4px 12px rgba(11, 28, 48, 0.05);
+      --rb-shadow-md: 0 10px 30px rgba(15, 118, 110, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      color: var(--rb-gray-900);
+      background-color: var(--rb-surface);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading, .navbar-brand, .nav-link, .btn {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'Source Code Pro', monospace;
+    }
+
+    /* Top Utility Bar */
+    .top-utility-bar {
+      background-color: var(--rb-primary);
+      color: #E6FFFA;
+      font-size: 0.85rem;
+    }
+    .top-utility-bar a {
+      color: #E6FFFA;
+      text-decoration: none;
+      transition: opacity 0.18s ease-out;
+    }
+    .top-utility-bar a:hover {
+      opacity: 0.85;
+    }
+
+    /* Navbar */
+    .rb-navbar {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--rb-gray-200);
+      box-shadow: var(--rb-shadow-sm);
+    }
+    .rb-navbar .nav-link {
+      color: var(--rb-gray-900);
+      font-weight: 500;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .rb-navbar .nav-link:hover,
+    .rb-navbar .nav-link.active {
+      color: var(--rb-teal);
+      background-color: rgba(15, 118, 110, 0.08);
+    }
+    .rb-navbar .dropdown-menu {
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 12px;
+      box-shadow: var(--rb-shadow-md);
+      padding: 0.5rem;
+      min-width: 320px;
+      max-width: 92vw;
+    }
+    .rb-navbar .dropdown-item {
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      white-space: normal;
+      line-height: 1.45;
+      color: var(--rb-gray-900);
+    }
+    .rb-navbar .dropdown-item:hover {
+      background-color: var(--rb-green-soft);
+      color: var(--rb-primary);
+    }
+
+    /* Buttons */
+    .btn-rb-primary {
+      background-color: var(--rb-teal);
+      border-color: var(--rb-teal);
+      color: #FFFFFF;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+      transition: all 0.18s ease-out;
+    }
+    .btn-rb-primary:hover {
+      background-color: var(--rb-primary);
+      border-color: var(--rb-primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .btn-rb-secondary {
+      background-color: var(--rb-green);
+      border-color: var(--rb-green);
+      color: #FFFFFF;
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+    }
+    .btn-rb-secondary:hover {
+      background-color: #005238;
+      border-color: #005238;
+      color: #FFFFFF;
+    }
+    .btn-rb-outline {
+      background-color: transparent;
+      border: 1.5px solid var(--rb-teal);
+      color: var(--rb-teal);
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+    }
+    .btn-rb-outline:hover {
+      background-color: var(--rb-teal);
+      color: #FFFFFF;
+    }
+
+    /* Section Styling */
+    .section-padding {
+      padding: 72px 0;
+    }
+    @media (max-width: 767.98px) {
+      .section-padding {
+        padding: 48px 0;
+      }
+    }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--rb-teal-light);
+      color: var(--rb-primary);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-weight: 700;
+      color: var(--rb-gray-900);
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      color: var(--rb-gray-500);
+      max-width: 680px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 55%, #F1F5F9 100%);
+      border-bottom: 1px solid var(--rb-gray-200);
+      padding: 64px 0;
+    }
+    .hero-stat-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--rb-shadow-sm);
+    }
+
+    /* Image Placeholder Wrapper for img/xxx.png */
+    .img-slot {
+      position: relative;
+      background: linear-gradient(145deg, #E2E8F0 0%, #CCFBF1 100%);
+      border: 1.5px dashed #94A3B8;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-slot.is-fallback img {
+      display: none;
+    }
+    .img-slot-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--rb-primary);
+    }
+    .img-slot.is-fallback .img-slot-fallback {
+      display: flex;
+    }
+
+    /* Service Cards */
+    .service-card {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: var(--rb-shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--rb-shadow-md);
+    }
+    .service-card .img-slot {
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--rb-gray-200);
+      height: 210px;
+      min-height: 210px;
+    }
+
+    /* Special Packages Carousel */
+    .packages-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+    }
+    .package-carousel-card {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 24px;
+      box-shadow: var(--rb-shadow-md);
+      overflow: hidden;
+    }
+    .package-price-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rb-teal) 0%, var(--rb-green-accent) 100%);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.65rem;
+      padding: 8px 24px;
+      border-radius: 9999px;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+    .package-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 0.98rem;
+      color: var(--rb-gray-900);
+    }
+    .package-check-item i {
+      color: var(--rb-green-accent);
+      font-size: 1.1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .carousel-control-prev-rb,
+    .carousel-control-next-rb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      color: var(--rb-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--rb-shadow-sm);
+      transition: all 0.18s ease;
+    }
+    .carousel-control-prev-rb:hover,
+    .carousel-control-next-rb:hover {
+      background-color: var(--rb-teal);
+      color: #FFFFFF;
+      border-color: var(--rb-teal);
+    }
+
+    /* Checkup Process Steps */
+    .step-card {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 16px;
+      padding: 22px;
+      height: 100%;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .step-card:hover {
+      border-color: var(--rb-teal);
+      box-shadow: var(--rb-shadow-sm);
+    }
+    .step-number-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--rb-teal);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Pricing Table */
+    .pricing-table-wrapper {
+      background: var(--rb-white);
+      border: 1px solid var(--rb-gray-200);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--rb-shadow-sm);
+    }
+    .pricing-table thead th {
+      background-color: var(--rb-primary);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 500;
+      border: none;
+      padding: 14px 18px;
+    }
+    .pricing-table tbody td {
+      padding: 13px 18px;
+      vertical-align: middle;
+      border-color: var(--rb-gray-100);
+    }
+    .price-blank-cell {
+      border: 1.5px dashed #94A3B8;
+      background-color: #F8FAFC;
+      border-radius: 8px;
+      padding: 6px 14px;
+      color: var(--rb-gray-500);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      display: inline-block;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    /* Filter Pills */
+    .filter-pill-btn {
+      border: 1px solid var(--rb-gray-200);
+      background-color: var(--rb-white);
+      color: var(--rb-gray-700);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.18s ease;
+    }
+    .filter-pill-btn.active,
+    .filter-pill-btn:hover {
+      background-color: var(--rb-teal);
+      border-color: var(--rb-teal);
+      color: #FFFFFF;
+    }
+
+    /* Footer & Sitemap */
+    .rb-footer {
+      background-color: var(--rb-gray-900);
+      color: #CBD5E1;
+      padding: 60px 0 28px;
+    }
+    .rb-footer h5 {
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+    .rb-footer a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 0.94rem;
+      display: inline-block;
+      padding: 3px 0;
+      transition: color 0.18s ease;
+    }
+    .rb-footer a:hover {
+      color: #5EEAD4;
+    }
+
+/* ===== Page header (inner pages) ===== */
+.page-header{padding:3rem 0 2.5rem;background:linear-gradient(135deg,var(--rb-surface),#fff);border-bottom:1px solid #D9E5E2}
+.page-header .breadcrumb a{color:var(--rb-teal);text-decoration:none}
+/* ===== Package carousel: image card -> modal ===== */
+.pkg-carousel-inner{max-width:560px;margin:0 auto}
+.pkg-slide-card{background:#fff;border:1px solid #D9E5E2;border-radius:1.25rem;padding:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pkg-slide-card:hover,.pkg-slide-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,118,110,.15);outline:none}
+.pkg-slide-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem .25rem 0}
+.pkg-slide-more{flex-shrink:0;font-size:.85rem;font-weight:600;color:var(--rb-teal);white-space:nowrap}
+.pkg-modal{border-radius:1.25rem;border:0}
+/* ===== Map ===== */
+.map-frame{position:relative;border-radius:1.25rem;overflow:hidden;border:1px solid #D9E5E2;aspect-ratio:16/7;min-height:320px}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .img-size-tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.2rem .7rem;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid #94A3B8;color:var(--rb-primary)}
+    /* ===== Mobile typography (≤ 767px) ===== */
+    @media (max-width: 767.98px) {
+      html { font-size: 15px; }
+      body { line-height: 1.6; }
+      h1, .h1, .display-5 { font-size: 1.55rem !important; }
+      h2, .h2, .section-title { font-size: 1.3rem !important; }
+      h3, .h3 { font-size: 1.12rem !important; }
+      h4, .h4, h5, .h5 { font-size: 1rem !important; }
+      .lead, p.lead { font-size: 0.98rem !important; }
+      .section-badge { font-size: 0.75rem; }
+      .btn-lg { font-size: 0.95rem; padding: .6rem 1.1rem; }
+      .package-price-pill { font-size: 1.15rem; }
+      .pricing-table { font-size: 0.85rem; }
+      .rb-footer { font-size: 0.88rem; }
+      /* headings stay on one line; script shrinks them to fit */
+      .fit-one-line { white-space: nowrap; overflow: hidden; text-overflow: clip; max-width: 100%; }
+      .h-sub { display: block; font-size: .82em; font-weight: 600; color: var(--rb-gray-700); margin-top: .15rem; }
+      .pkg-slide-caption { flex-direction: column; align-items: flex-start; gap: .4rem; }
+    }
+    @media (max-width: 380px) {
+      html { font-size: 14px; }
+    }
+    /* ===== Package slider (multi-card, auto) ===== */
+    .pkg-slider{position:relative;padding:0 60px}
+    .pkg-viewport{overflow:hidden;touch-action:pan-y}
+    .pkg-track{display:flex;transition:transform .6s cubic-bezier(.22,.61,.36,1);will-change:transform}
+    .pkg-slide{flex:0 0 33.3333%;padding:.6rem .7rem;box-sizing:border-box}
+    .pkg-slide .pkg-slide-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column}
+    .pkg-slide .img-slot{height:auto!important;min-height:0;aspect-ratio:1100/750}
+    .pkg-slide .pkg-slide-caption{flex:1;align-items:flex-start}
+    .pkg-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+    .pkg-nav.pkg-prev{left:0}.pkg-nav.pkg-next{right:0}
+    .pkg-dots{display:flex;justify-content:center;gap:8px;margin-top:1rem}
+    .pkg-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#CBD5E1;transition:all .25s}
+    .pkg-dots button.active{width:26px;background:var(--rb-teal)}
+    .pkg-soon{cursor:default}
+    .pkg-soon:hover{transform:none;box-shadow:none}
+    .pkg-soon .img-slot{flex-direction:column;color:var(--rb-primary);text-align:center;padding:1rem}
+    .pkg-soon .soon-title{font-family:'Prompt',sans-serif;font-weight:600;font-size:1.05rem;margin-top:.4rem}
+    .pkg-soon .soon-badge{display:inline-block;margin-top:.5rem;font-size:.75rem;font-weight:600;padding:.15rem .7rem;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid #94A3B8}
+    .skel{display:block;height:.75rem;border-radius:6px;background:linear-gradient(90deg,#E2E8F0 25%,#F1F5F9 50%,#E2E8F0 75%);background-size:200% 100%;animation:skel 1.4s linear infinite}
+    @keyframes skel{to{background-position:-200% 0}}
+    @media (max-width:991.98px){.pkg-slide{flex-basis:50%}}
+    @media (max-width:767.98px){.pkg-slide{flex-basis:100%}.pkg-slider{padding:0 44px}.pkg-nav{width:36px!important;height:36px!important}}
+    @media (max-width:420px){.pkg-slider{padding:0}.pkg-nav{display:none!important}}
+    @media (prefers-reduced-motion:reduce){.pkg-track{transition:none}.skel{animation:none}}
+    /* ===== Knowledge page ===== */
+    .article-body{max-width:860px;margin:0 auto;color:var(--rb-gray-700);font-size:1.02rem;line-height:1.85}
+    .article-body h3{font-size:1.35rem;font-weight:700;color:var(--rb-gray-900);margin:2.2rem 0 .8rem;padding-left:.8rem;border-left:4px solid var(--rb-teal)}
+    .article-body h4{font-size:1.1rem;font-weight:700;color:var(--rb-primary);margin:1.4rem 0 .5rem}
+    .article-body ul{padding-left:1.2rem}.article-body li{margin-bottom:.35rem}.article-body li::marker{color:var(--rb-teal)}
+    .article-body .callout{background:var(--rb-green-soft);border:1px solid #A7F3D0;border-radius:1rem;padding:1rem 1.25rem;margin:1.2rem 0}
+    .blog-toc a{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:999px;background:#fff;border:1px solid var(--rb-gray-200);color:var(--rb-primary);text-decoration:none;font-weight:600;font-size:.92rem}
+    .blog-toc a:hover{background:var(--rb-teal);color:#fff;border-color:var(--rb-teal)}
+    .doc-card{background:#fff;border:1px solid var(--rb-gray-200);border-radius:1.25rem;padding:1rem;height:100%;cursor:zoom-in;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+    .doc-card:hover,.doc-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,118,110,.15);outline:none}
+    .doc-card .img-slot{aspect-ratio:1000/1414;min-height:0}
+    .doc-card .img-slot img{object-fit:contain;background:#fff}
+    .doc-card .doc-cap{padding:.8rem .25rem 0;font-weight:700}
+    #docModal .modal-body{text-align:center;background:#f8fafc}
+    #docModal img{max-width:100%;max-height:80vh;border-radius:.5rem}
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar (PC) -->
+  <div class="top-utility-bar py-2 d-none d-lg-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-geo-alt-fill me-1"></i> ปทุมธานี (รังสิต-คลอง 4) และบริการเคลื่อนที่ทั่วประเทศ</span>
+        <a href="mailto:rbhealthcare@hotmail.com"><i class="bi bi-envelope-fill me-1"></i> rbhealthcare@hotmail.com</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tel:0989202270" class="fw-semibold font-mono-code"><i class="bi bi-telephone-fill me-1"></i> 098 920 2270</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg rb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <div class="d-flex align-items-center justify-content-center rounded-3 bg-light" style="width:44px;height:44px;overflow:hidden;border:1px solid #D9E5E2;">
+          <!-- รูป img/logo.png : ขนาดแนะนำ 200 × 200 px (สี่เหลี่ยมจัตุรัส พื้นหลังโปร่งใส แสดงจริง 44×44) -->
+          <img src="img/logo.png" alt="R&B Medical Laboratory Logo" class="w-100 h-100 object-fit-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="d-none align-items-center justify-content-center w-100 h-100 fw-bold" style="color:#0F766E;font-size:1.1rem;">R&amp;B</span>
+        </div>
+        <div class="lh-sm">
+          <div class="fw-bold text-dark" style="font-size:1rem;">R&amp;B Medical Laboratory</div>
+          <div class="text-secondary d-none d-sm-block" style="font-size:0.75rem;">บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">เกี่ยวกับเรา</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="service.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              บริการ
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item fw-semibold" href="service.html"><i class="bi bi-grid me-2 text-success"></i>บริการทั้งหมด</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="service.html#service-1"><i class="bi bi-hospital me-2 text-success"></i>1. บริการตรวจสุขภาพครบวงจร</a></li>
+              <li><a class="dropdown-item" href="service.html#service-2"><i class="bi bi-truck me-2 text-success"></i>2. บริการตรวจสุขภาพเคลื่อนที่ (ประจำปีบริษัท/หน่วยงาน)</a></li>
+              <li><a class="dropdown-item" href="service.html#service-3"><i class="bi bi-lungs me-2 text-success"></i>3. บริการให้เช่ารถเอกซเรย์ระบบดิจิตอลเคลื่อนที่ และอุปกรณ์ชีวอนามัย</a></li>
+              <li><a class="dropdown-item" href="service.html#service-4"><i class="bi bi-people me-2 text-success"></i>4. บริการจัดหาเจ้าหน้าที่และบุคลากรทางการแพทย์ประจำจุดตรวจ</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="price.html">อัตราค่าตรวจ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="knowlage.html">ข้อควรรู้</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">ติดต่อเรา</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="tel:0989202270" class="btn btn-rb-primary w-100 w-lg-auto">
+              <i class="bi bi-telephone-outbound me-1"></i> โทร 098 920 2270
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="page-header"><div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2"><li class="breadcrumb-item"><a href="index.html">หน้าแรก</a></li><li class="breadcrumb-item active" aria-current="page">ข้อควรรู้</li></ol></nav>
+    <h1 class="h2 fw-bold mb-3"><i class="bi bi-lightbulb me-2" style="color:var(--rb-teal)"></i>ข้อควรรู้</h1>
+    <div class="blog-toc d-flex flex-wrap gap-2">
+      <a href="#blog-law"><i class="bi bi-journal-text"></i> กฎหมายกับการตรวจสุขภาพประจำปี</a>
+      <a href="#blog-docs"><i class="bi bi-folder2-open"></i> เอกสารประกอบการเปิดกิจการ</a>
+    </div>
+  </div></section>
+
+  <!-- ================= BLOG 1 ================= -->
+  <section id="blog-law" class="section-padding bg-white">
+    <div class="container">
+      <article class="article-body">
+        <span class="section-badge"><i class="bi bi-journal-text"></i> Blog 1 · ข้อควรรู้ทั่วไป</span>
+        <h2 class="section-title h2 mb-3">กฎหมายไทยกับการตรวจสุขภาพประจำปี</h2>
+        <p>หลายคนอาจสงสัยว่า “การตรวจสุขภาพประจำปี” เป็นข้อบังคับตามกฎหมายไทยที่ทุกคนต้องทำหรือไม่ หรือเป็นเพียงสวัสดิการที่บริษัทจัดให้? คำตอบคือ กฎหมายไทยไม่ได้บังคับให้ประชาชนทุกคนหรือพนักงานออฟฟิศทั่วไปต้องตรวจสุขภาพประจำปี แต่จะ <strong>บังคับเฉพาะกลุ่มอาชีพที่มีความเสี่ยง</strong> เพื่อป้องกันโรคจากการทำงานและการแพร่กระจายเชื้อสู่สาธารณะ ส่วนประชาชนทั่วไปจะมีกฎหมายที่รองรับในรูปแบบของ “สิทธิสวัสดิการ”</p>
+        <p>บทความนี้สรุปภาพรวมของกฎหมายไทยที่เกี่ยวข้องกับการตรวจสุขภาพประจำปี แบ่งออกเป็น 3 ส่วนสำคัญที่ทั้งนายจ้าง ลูกจ้าง และประชาชนทั่วไปควรรู้</p>
+
+        <h3>1. กฎหมายแรงงานและความปลอดภัย: บังคับตรวจ “งานที่มีปัจจัยเสี่ยง”</h3>
+        <p>สำหรับภาคธุรกิจและโรงงานอุตสาหกรรม กฎหมายหลักที่บังคับใช้คือ <strong>กฎกระทรวงกำหนดมาตรฐานการตรวจสุขภาพลูกจ้างซึ่งทำงานเกี่ยวกับปัจจัยเสี่ยง พ.ศ. 2563</strong> (ออกตาม พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554) ซึ่งใช้แทนฉบับเดิมปี 2547</p>
+        <h4>ใครบ้างที่เข้าข่ายต้องตรวจตามกฎหมายนี้?</h4>
+        <p>ลูกจ้างที่ทำงานสัมผัสกับปัจจัยเสี่ยง 5 กลุ่มหลัก ได้แก่:</p>
+        <ul>
+          <li>สารเคมีอันตราย ตามรายชื่อที่กรมสวัสดิการและคุ้มครองแรงงานกำหนด</li>
+          <li>จุลชีวันเป็นพิษ เช่น เชื้อไวรัส แบคทีเรีย เชื้อรา (เช่น บุคลากรทางการแพทย์ หรือผู้ที่สัมผัสสารคัดหลั่ง)</li>
+          <li>กัมมันตภาพรังสี</li>
+          <li>ปัจจัยทางกายภาพ ได้แก่ ความร้อน ความเย็น ความสั่นสะเทือน ความกดดันบรรยากาศ แสง หรือเสียงดัง</li>
+          <li>สภาพแวดล้อมอันตรายอื่น เช่น ฝุ่นฝ้าย ฝุ่นไม้ และไอควันจากการเผาไหม้</li>
+        </ul>
+        <h4>หน้าที่สำคัญของนายจ้าง (นายจ้างต้องออกค่าใช้จ่ายทั้งหมด)</h4>
+        <ul>
+          <li><strong>ช่วงเวลาที่ต้องตรวจ:</strong>
+            <ul>
+              <li><strong>แรกเข้าทำงาน:</strong> ต้องตรวจภายใน 30 วัน นับแต่วันเริ่มงาน</li>
+              <li><strong>ประจำปี:</strong> ต้องจัดให้ตรวจซ้ำ อย่างน้อยปีละ 1 ครั้ง</li>
+              <li><strong>เปลี่ยนงาน:</strong> หากย้ายไปทำงานที่มีปัจจัยเสี่ยงต่างจากเดิม ต้องตรวจภายใน 30 วัน</li>
+              <li><strong>กลับเข้าทำงาน:</strong> หากลูกจ้างหยุดงานติดต่อกันตั้งแต่ 3 วันขึ้นไป เนื่องจากเจ็บป่วยหรือประสบอันตราย ต้องตรวจสุขภาพก่อนกลับเข้าทำงาน</li>
+            </ul>
+          </li>
+          <li><strong>ผู้ทำการตรวจ:</strong> ต้องตรวจโดยแพทย์ด้านอาชีวเวชศาสตร์ หรือแพทย์ที่ผ่านการอบรมหลักสูตรที่กระทรวงสาธารณสุขรับรอง</li>
+          <li><strong>การแจ้งผลตรวจ:</strong> นายจ้างต้องแจ้งผลให้ลูกจ้างทราบภายใน 3 วัน (กรณีผลผิดปกติ) และภายใน 7 วัน (กรณีผลปกติ) นับแต่วันที่ทราบผล</li>
+          <li><strong>การรายงานและรักษา:</strong> หากพบความผิดปกติหรือเจ็บป่วยจากการทำงาน นายจ้างต้องจัดให้รักษาทันที ตรวจสอบหาสาเหตุ และส่งรายงานต่อพนักงานตรวจความปลอดภัย (แบบ จผส. 1) ภายใน 30 วัน</li>
+          <li><strong>การจัดเก็บเอกสาร:</strong> ต้องเก็บบันทึกผลตรวจและสมุดสุขภาพประจำตัวลูกจ้างไว้ที่สถานประกอบกิจการ ไม่น้อยกว่า 2 ปี นับแต่วันสิ้นสุดการจ้าง (ยกเว้นงานที่เสี่ยงต่อโรคมะเร็งจากการทำงาน ต้องเก็บไว้ ไม่น้อยกว่า 10 ปี) และต้องมอบสมุดสุขภาพประจำตัวให้ลูกจ้างเมื่อสิ้นสุดการจ้าง</li>
+        </ul>
+
+        <h3>2. กฎหมายสาธารณสุข: บังคับตรวจในธุรกิจอาหารและสุขาภิบาล</h3>
+        <p>นอกเหนือจากกฎหมายแรงงาน ยังมีกฎหมายเฉพาะทางเพื่อคุ้มครองผู้บริโภคและสิ่งแวดล้อม เช่น พ.ร.บ. การสาธารณสุข พ.ศ. 2535 และ กฎกระทรวงสุขลักษณะของสถานที่จำหน่ายอาหาร พ.ศ. 2561</p>
+        <ul>
+          <li><strong>ผู้ประกอบกิจการและผู้สัมผัสอาหาร:</strong> เช่น พ่อครัว แม่ครัว พนักงานเสิร์ฟ ผู้เตรียมและจำหน่ายอาหาร กฎหมายกำหนดให้ต้องมีสุขภาพแข็งแรง ไม่เป็นโรคติดต่อหรือพาหะนำโรคติดต่อ (เช่น วัณโรค อหิวาตกโรค ไข้ไทฟอยด์ ไวรัสตับอักเสบเอ) และไม่เป็นโรคผิวหนังที่น่ารังเกียจ โดยองค์กรปกครองส่วนท้องถิ่นมักกำหนดให้ใช้ใบรับรองแพทย์จากการตรวจสุขภาพประจำปีเป็นหลักฐานประกอบการขอหรือต่อใบอนุญาต</li>
+          <li><strong>ผู้ปฏิบัติงานเกี่ยวกับสิ่งปฏิกูลและมูลฝอย:</strong> ต้องได้รับการตรวจสุขภาพประจำปีเพื่อคัดกรองโรคติดเชื้อและป้องกันความเสี่ยงจากการปฏิบัติงานตามหลักเกณฑ์ของกระทรวงสาธารณสุข</li>
+        </ul>
+
+        <h3>3. กฎหมายและระเบียบด้านสวัสดิการ: สิทธิตรวจสุขภาพของประชาชน</h3>
+        <p>สำหรับพนักงานออฟฟิศทั่วไปที่ไม่ได้สัมผัสปัจจัยเสี่ยง การตรวจสุขภาพประจำปีถือเป็น “สวัสดิการ” ตามข้อตกลงของบริษัท แต่ในระดับประเทศ รัฐบาลได้ออกระเบียบและประกาศเพื่อรองรับสิทธิการตรวจสุขภาพประจำปีให้แก่ประชาชน 3 กลุ่มหลัก (ตรวจได้ฟรีหรือเบิกได้ตามเกณฑ์ ปีละ 1 ครั้ง):</p>
+        <ul>
+          <li><strong>สิทธิประกันสังคม (มาตรา 33 และ 39):</strong> ผู้ประกันตนสามารถเข้ารับการตรวจสุขภาพประจำปีได้ฟรี 14 รายการ (แบ่งตามช่วงอายุ เช่น ตรวจความสมบูรณ์ของเม็ดเลือด น้ำตาลในเลือด ไขมัน การทำงานของไต เอกซเรย์ปอด คัดกรองมะเร็งปากมดลูก) ณ สถานพยาบาลที่เข้าร่วมโครงการ</li>
+          <li><strong>สิทธิข้าราชการและลูกจ้างประจำ:</strong> สามารถเบิกค่าตรวจสุขภาพประจำปีได้ตามระเบียบกระทรวงการคลังและหลักเกณฑ์ของกรมบัญชีกลาง (เฉพาะตัวผู้มีสิทธิ ไม่รวมบุคคลในครอบครัว) โดยแบ่งรายการตรวจตามเกณฑ์อายุ (ไม่เกิน 35 ปี และมากกว่า 35 ปีขึ้นไป)</li>
+          <li><strong>สิทธิบัตรทอง (หลักประกันสุขภาพแห่งชาติ) และคนไทยทุกคน:</strong> ภายใต้สิทธิประโยชน์สร้างเสริมสุขภาพและป้องกันโรค (P&amp;P) ของ สปสช. ประชาชนไทยทุกสิทธิสามารถเข้ารับการตรวจคัดกรองโรคตามกลุ่มวัยได้ฟรี ณ หน่วยบริการปฐมภูมิหรือโรงพยาบาลตามสิทธิ</li>
+        </ul>
+
+        <h3>บทสรุป</h3>
+        <div class="callout">การตรวจสุขภาพประจำปีในประเทศไทยมีทั้งมิติของ “หน้าที่ตามกฎหมาย” สำหรับนายจ้างและผู้ประกอบการในสายงานเสี่ยงหรือธุรกิจอาหาร เพื่อความปลอดภัยในการทำงานและผู้บริโภค และมิติของ “สิทธิพื้นฐาน” ที่คนไทยทุกคนสามารถใช้สิทธิประกันสังคม สิทธิข้าราชการ หรือสิทธิบัตรทอง เพื่อดูแลสุขภาพเชิงรุกได้ทุกปีโดยไม่มีค่าใช้จ่ายหรือเบิกจ่ายได้ตามเกณฑ์ที่รัฐกำหนด</div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-rb-primary" href="contact.html"><i class="bi bi-calendar-check me-1"></i> นัดหมายตรวจสุขภาพ</a>
+          <a class="btn btn-rb-outline" href="price.html">ดูอัตราค่าตรวจ</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= BLOG 2 ================= -->
+  <section id="blog-docs" class="section-padding" style="background:var(--rb-surface)">
+    <div class="container">
+      <span class="section-badge"><i class="bi bi-folder2-open"></i> Blog 2 · เอกสารประกอบ</span>
+      <h2 class="section-title h2 mb-2">เอกสารประกอบการเปิดกิจการ</h2>
+      <p class="text-secondary mb-4">รวมตัวอย่างเอกสารที่ใช้ประกอบการเปิดกิจการ คลิกที่ภาพเพื่อดูขยายเต็มจอ</p>
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="doc-card" role="button" tabindex="0" data-doc="img/document1.png" data-title="เอกสารประกอบการเปิดกิจการ ชุดที่ 1" aria-label="ดูภาพขยาย เอกสารชุดที่ 1">
+            <!-- ขนาดภาพแนะนำ 1000 × 1414 px (สัดส่วนกระดาษ A4 แนวตั้ง) -->
+            <div class="img-slot">
+              <img src="img/document1.png" alt="เอกสารประกอบการเปิดกิจการ ชุดที่ 1" onerror="this.parentElement.classList.add('is-fallback');">
+              <div class="img-slot-fallback">
+                <i class="bi bi-file-earmark-text fs-1 mb-2"></i>
+                <div class="fw-semibold font-heading">เอกสารประกอบการเปิดกิจการ 1</div>
+                <div class="small font-mono-code mt-1">img/document1.png</div>
+                <div class="img-size-tag mt-2">ขนาดแนะนำ 1000 × 1414 px</div>
+              </div>
+            </div>
+            <div class="doc-cap d-flex justify-content-between align-items-center gap-2"><span></span><span class="small fw-semibold" style="color:var(--rb-teal)">ดูภาพขยาย <i class="bi bi-arrows-angle-expand"></i></span></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="doc-card" role="button" tabindex="0" data-doc="img/document2.png" data-title="เอกสารประกอบการเปิดกิจการ ชุดที่ 2" aria-label="ดูภาพขยาย เอกสารชุดที่ 2">
+            <!-- ขนาดภาพแนะนำ 1000 × 1414 px (สัดส่วนกระดาษ A4 แนวตั้ง) -->
+            <div class="img-slot">
+              <img src="img/document2.png" alt="เอกสารประกอบการเปิดกิจการ ชุดที่ 2" onerror="this.parentElement.classList.add('is-fallback');">
+              <div class="img-slot-fallback">
+                <i class="bi bi-file-earmark-text fs-1 mb-2"></i>
+                <div class="fw-semibold font-heading">เอกสารประกอบการเปิดกิจการ 2</div>
+                <div class="small font-mono-code mt-1">img/document2.png</div>
+                <div class="img-size-tag mt-2">ขนาดแนะนำ 1000 × 1414 px</div>
+              </div>
+            </div>
+            <div class="doc-cap d-flex justify-content-between align-items-center gap-2"><span></span><span class="small fw-semibold" style="color:var(--rb-teal)">ดูภาพขยาย <i class="bi bi-arrows-angle-expand"></i></span></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="doc-card" role="button" tabindex="0" data-doc="img/document3.png" data-title="เอกสารประกอบการเปิดกิจการ ชุดที่ 3" aria-label="ดูภาพขยาย เอกสารชุดที่ 3">
+            <!-- ขนาดภาพแนะนำ 1000 × 1414 px (สัดส่วนกระดาษ A4 แนวตั้ง) -->
+            <div class="img-slot">
+              <img src="img/document3.png" alt="เอกสารประกอบการเปิดกิจการ ชุดที่ 3" onerror="this.parentElement.classList.add('is-fallback');">
+              <div class="img-slot-fallback">
+                <i class="bi bi-file-earmark-text fs-1 mb-2"></i>
+                <div class="fw-semibold font-heading">เอกสารประกอบการเปิดกิจการ 3</div>
+                <div class="small font-mono-code mt-1">img/document3.png</div>
+                <div class="img-size-tag mt-2">ขนาดแนะนำ 1000 × 1414 px</div>
+              </div>
+            </div>
+            <div class="doc-cap d-flex justify-content-between align-items-center gap-2"><span></span><span class="small fw-semibold" style="color:var(--rb-teal)">ดูภาพขยาย <i class="bi bi-arrows-angle-expand"></i></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Document lightbox -->
+  <div class="modal fade" id="docModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="docModalTitle">เอกสารประกอบการเปิดกิจการ</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+      <div class="modal-body"><img id="docModalImg" src="" alt=""><div id="docModalMissing" class="text-secondary py-5 d-none">ยังไม่มีไฟล์ภาพนี้</div></div>
+    </div></div>
+  </div>
+
+  <footer id="sitemap" class="rb-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+        <div class="col-lg-4">
+          <h5 class="mb-2">R&amp;B Medical Laboratory Co., Ltd.</h5>
+          <p class="small mb-3" style="color: #94A3B8;">
+            บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด<br>
+            ศูนย์ตรวจสุขภาพครบวงจร หน่วยตรวจสุขภาพเคลื่อนที่ รถเอกซเรย์ระบบดิจิตอล และจัดหาบุคลากรทางการแพทย์
+          </p>
+          <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-info"></i>125/39 หมู่บ้าน ศุภาลัยพาร์ควิลล์ รังสิต-คลอง4 หมู่ที่ 3 ต.บึงยี่โถ อ.ธัญบุรี จ.ปทุมธานี 12130</p>
+          <p class="small mb-1"><i class="bi bi-telephone me-2 text-info"></i><a href="tel:0989202270" class="p-0">098 920 2270</a></p>
+          <p class="small mb-0"><i class="bi bi-envelope me-2 text-info"></i><a href="mailto:rbhealthcare@hotmail.com" class="p-0">rbhealthcare@hotmail.com</a></p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h5>แผนผังเว็บไซต์</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="index.html">หน้าแรก (Home)</a></li>
+            <li><a href="about.html">เกี่ยวกับเรา</a></li>
+            <li><a href="index.html#packages">แพคเกจพิเศษ</a></li>
+            <li><a href="about.html#process">ขั้นตอนการตรวจ 10 จุด</a></li>
+            <li><a href="price.html">อัตราค่าตรวจทั้งหมด</a></li>
+            <li><a href="knowlage.html">ข้อควรรู้</a></li>
+            <li><a href="contact.html">ติดต่อเรา</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h5>บริการของเรา</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="service.html#service-1">1. บริการตรวจสุขภาพครบวงจร</a></li>
+            <li><a href="service.html#service-2">2. บริการตรวจสุขภาพเคลื่อนที่</a></li>
+            <li><a href="service.html#service-3">3. ให้เช่ารถเอกซเรย์ดิจิตอลและอุปกรณ์ชีวอนามัย</a></li>
+            <li><a href="service.html#service-4">4. จัดหาบุคลากรทางการแพทย์ประจำจุดตรวจ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h5>แพคเกจแนะนำ</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="index.html#packages">แพคเกจก่อนเข้าทำงาน (490.-)</a></li>
+            <li><a href="index.html#packages">แพคเกจผู้มีอายุ 30 ปีขึ้นไป (1,250.-)</a></li>
+            <li><a href="index.html#packages">แพคเกจสถานที่อับอากาศ (1,200.- / 1,300.-)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small" style="color: #94A3B8;">
+        <div>&copy; 2026 R&amp;B Medical Laboratory Co., Ltd. สงวนลิขสิทธิ์</div>
+        <div>บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+// Sync package quick-selector pills with carousel slide
+    function setActivePkgPill(btn) {
+      document.querySelectorAll('[data-bs-target="#specialPackagesCarousel"].filter-pill-btn')
+        .forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const pkgCarouselEl = document.getElementById('specialPackagesCarousel');
+    if (pkgCarouselEl) {
+      pkgCarouselEl.addEventListener('slid.bs.carousel', function (event) {
+        const pills = document.querySelectorAll('[data-bs-target="#specialPackagesCarousel"].filter-pill-btn');
+        pills.forEach((pill, idx) => {
+          pill.classList.toggle('active', idx === event.to);
+        });
+      });
+    }
+
+    // Filter & Search Pricing Table
+    let currentCategory = 'all';
+
+    function filterPricing(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('#pricing .filter-pill-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      applyPricingFilters();
+    }
+
+    function searchPricingTable() {
+      applyPricingFilters();
+    }
+
+    function applyPricingFilters() {
+      const query = (document.getElementById('pricingSearchInput').value || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('#pricingTable tbody tr');
+      rows.forEach(row => {
+        const cat = row.getAttribute('data-category');
+        const text = row.innerText.toLowerCase();
+        const matchCategory = currentCategory === 'all' || cat === currentCategory;
+        const matchSearch = !query || text.includes(query);
+        row.style.display = (matchCategory && matchSearch) ? '' : 'none';
+      });
+    }
+
+    // Pre-select service in contact form
+    function selectServiceInquiry(serviceName) {
+      const select = document.getElementById('contactService');
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === serviceName) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    // Contact form submission
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('contactSuccessAlert');
+      alertBox.classList.remove('d-none');
+      e.target.reset();
+    }
+
+// Pre-select service from ?service= on contact page
+(function(){const s=new URLSearchParams(location.search).get('service');if(s)selectServiceInquiry(s);})();
+// Open package modal with Enter/Space on the carousel card
+document.querySelectorAll('.pkg-slide-card').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}}));
+// Pause carousel while a package modal is open
+document.querySelectorAll('[id^="pkgModal"]').forEach(m=>{const car=document.getElementById('specialPackagesCarousel');
+ m.addEventListener('show.bs.modal',()=>car&&bootstrap.Carousel.getOrCreateInstance(car).pause());
+ m.addEventListener('hidden.bs.modal',()=>car&&bootstrap.Carousel.getOrCreateInstance(car).cycle());});
+
+  
+// ===== Mobile: shrink headings so each line fits on one line =====
+(function(){
+  const mq = window.matchMedia('(max-width: 767.98px)');
+  const SEL = 'h1, h2, h3, h4, .section-title';
+  const MIN = 11; // px
+  function fit(el){
+    el.style.fontSize = '';
+    if (!mq.matches) { el.classList.remove('fit-one-line'); return; }
+    el.classList.add('fit-one-line');
+    if (!el.offsetParent) return;                      // hidden (e.g. closed modal)
+    const box = el.closest('.container, .modal-body, .pkg-slide-card') || el.parentElement;
+    const cs = getComputedStyle(box);
+    const avail = () => box.getBoundingClientRect().right - parseFloat(cs.paddingRight) - el.getBoundingClientRect().left;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > Math.min(el.clientWidth || Infinity, avail()) + 1 && size > MIN) {
+      size -= 0.5; el.style.setProperty('font-size', size + 'px', 'important');
+    }
+  }
+  function fitAll(root){ (root || document).querySelectorAll(SEL).forEach(el => { if (!el.closest('footer') && !el.closest('.article-body')) fit(el); }); }
+  let t; const later = () => { clearTimeout(t); t = setTimeout(() => fitAll(), 120); };
+  window.addEventListener('load', () => fitAll());
+  window.addEventListener('resize', later);
+  mq.addEventListener ? mq.addEventListener('change', later) : mq.addListener(later);
+  document.addEventListener('shown.bs.modal', e => fitAll(e.target));
+  document.addEventListener('slid.bs.carousel', e => fitAll(e.target));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitAll());
+})();
+
+// ===== Package slider: 3 / 2 / 1 cards per view, infinite, autoplay =====
+(function(){
+  const root = document.getElementById('pkgSlider'); if (!root) return;
+  const vp = root.querySelector('.pkg-viewport'), track = root.querySelector('.pkg-track');
+  const dotsBox = root.querySelector('.pkg-dots');
+  const originals = [...track.children]; const n = originals.length;
+  const DELAY = 3500; let per = 0, idx = 0, timer = null, paused = false, busy = false;
+  const perView = () => innerWidth >= 992 ? 3 : innerWidth >= 768 ? 2 : 1;
+  originals.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'ไปกล่องที่ ' + (i + 1)); b.onclick = () => { go(per + i); restart(); }; dotsBox.appendChild(b); });
+  function clone(el){ const c = el.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden','true'); c.querySelectorAll('[tabindex]').forEach(x => x.setAttribute('tabindex','-1')); return c; }
+  function build(){
+    const p = perView(); if (p === per) return; per = p;
+    track.querySelectorAll('.is-clone').forEach(c => c.remove());
+    originals.slice(-per).reverse().forEach(el => track.prepend(clone(el)));
+    originals.slice(0, per).forEach(el => track.append(clone(el)));
+    idx = per; place(false);
+  }
+  function place(anim){
+    track.style.transition = anim ? '' : 'none';
+    track.style.transform = 'translateX(' + (-idx * 100 / per) + '%)';
+    if (!anim) { track.offsetHeight; track.style.transition = ''; }
+    const real = ((idx - per) % n + n) % n;
+    [...dotsBox.children].forEach((d, i) => d.classList.toggle('active', i === real));
+  }
+  function go(i){ if (busy) return; busy = true; idx = i; place(true); }
+  track.addEventListener('transitionend', e => {
+    if (e.target !== track) return;
+    if (idx >= n + per) { idx -= n; place(false); }
+    else if (idx < per) { idx += n; place(false); }
+    busy = false;
+  });
+  const next = () => go(idx + 1), prev = () => go(idx - 1);
+  function start(){ stop(); if (!paused) timer = setInterval(next, DELAY); }
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){ start(); }
+  root.querySelector('.pkg-next').onclick = () => { next(); restart(); };
+  root.querySelector('.pkg-prev').onclick = () => { prev(); restart(); };
+  // pause on hover (desktop) / modal open / tab hidden
+  root.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { paused = true; stop(); } });
+  root.addEventListener('mouseleave', () => { paused = false; start(); });
+  document.addEventListener('show.bs.modal', () => { paused = true; stop(); });
+  document.addEventListener('hidden.bs.modal', () => { paused = false; start(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  // swipe
+  let x0 = null;
+  vp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; stop(); }, {passive:true});
+  vp.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); x0 = null; start(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { busy = false; build(); }, 150); });
+  build(); start();
+})();
+
+// ===== Knowledge page: document image lightbox =====
+(function(){
+  const m=document.getElementById('docModal'); if(!m) return;
+  const img=document.getElementById('docModalImg'), miss=document.getElementById('docModalMissing'), tt=document.getElementById('docModalTitle');
+  const modal=bootstrap.Modal.getOrCreateInstance(m);
+  function open(c){ tt.textContent=c.dataset.title; miss.classList.add('d-none'); img.classList.remove('d-none');
+    img.onerror=()=>{img.classList.add('d-none');miss.classList.remove('d-none');}; img.alt=c.dataset.title; img.src=c.dataset.doc; modal.show(); }
+  document.querySelectorAll('.doc-card').forEach(c=>{ c.addEventListener('click',()=>open(c));
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}}); });
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,6 @@
   <meta name="description" content="บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด บริการตรวจสุขภาพครบวงจร ตรวจสุขภาพเคลื่อนที่ประจำปี ให้เช่ารถเอกซเรย์ดิจิตอล และจัดหาบุคลากรทางการแพทย์">
 
   <!-- Google Fonts: Prompt & Sarabun & Source Code Pro -->
-   <link href="img/logo.ico" rel="icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
@@ -199,51 +198,6 @@
       padding: 14px 18px;
       box-shadow: var(--rb-shadow-sm);
     }
-
-    .hero_area {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-
-  .hero_bg_box {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    overflow: hidden;
-    z-index: -1;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: bottom right;
-    }
-  }
-
-
-  /* แท็บเล็ต */
-  @media (max-width: 991px) {
-    min-height: 70vh;
-  }
-
-  /* มือถือ */
-  @media (max-width: 576px) {
-    min-height: 50vh;
-
-    .hero_bg_box img {
-      object-position: center;   /* ให้ภาพอยู่กลาง ไม่ถูกครอปจนเหลือแต่มุมขวาล่าง */
-    }
-  }
-  }
-
-
- 
 
     /* Image Placeholder Wrapper for img/xxx.png */
     .img-slot {
@@ -584,23 +538,20 @@
             <a class="nav-link" href="price.html">อัตราค่าตรวจ</a>
           </li>
           <li class="nav-item">
+            <a class="nav-link" href="knowlage.html">ข้อควรรู้</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="contact.html">ติดต่อเรา</a>
           </li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a href="https://www.mobilecheckups2026.org/" target="_blank" class="btn btn-rb-primary w-100 w-lg-auto">
-              <i class="bi bi-telephone-outbound me-1"></i> ผลตรวจสุขภาพออนไลน์
+            <a href="tel:0989202270" class="btn btn-rb-primary w-100 w-lg-auto">
+              <i class="bi bi-telephone-outbound me-1"></i> โทร 098 920 2270
             </a>
           </li>
         </ul>
       </div>
     </div>
   </nav>
- 
-<div class="hero_area">
-   <div class="hero_bg_box">
-      <img src="img/hero-bg.png" alt="">
-    </div>
-</div>
 
   <section id="home" class="hero-section">
     <div class="container">
@@ -880,8 +831,7 @@
           <h5 class="mb-2">R&amp;B Medical Laboratory Co., Ltd.</h5>
           <p class="small mb-3" style="color: #94A3B8;">
             บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด<br>
-           ศูนย์ตรวจสุขภาพครบวงจร หน่วยตรวจสุขภาพเคลื่อนที่ รถเอกซเรย์ระบบดิจิตอล และจัดหาบุคลากรทางการแพทย์<br>
-            เลขประจำตัวผู้เสียภาษีอากร 3-5567-0174-0
+            ศูนย์ตรวจสุขภาพครบวงจร หน่วยตรวจสุขภาพเคลื่อนที่ รถเอกซเรย์ระบบดิจิตอล และจัดหาบุคลากรทางการแพทย์
           </p>
           <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-info"></i>125/39 หมู่บ้าน ศุภาลัยพาร์ควิลล์ รังสิต-คลอง4 หมู่ที่ 3 ต.บึงยี่โถ อ.ธัญบุรี จ.ปทุมธานี 12130</p>
           <p class="small mb-1"><i class="bi bi-telephone me-2 text-info"></i><a href="tel:0989202270" class="p-0">098 920 2270</a></p>
@@ -896,6 +846,7 @@
             <li><a href="index.html#packages">แพคเกจพิเศษ</a></li>
             <li><a href="about.html#process">ขั้นตอนการตรวจ 10 จุด</a></li>
             <li><a href="price.html">อัตราค่าตรวจทั้งหมด</a></li>
+            <li><a href="knowlage.html">ข้อควรรู้</a></li>
             <li><a href="contact.html">ติดต่อเรา</a></li>
           </ul>
         </div>
@@ -1021,7 +972,7 @@ document.querySelectorAll('[id^="pkgModal"]').forEach(m=>{const car=document.get
       size -= 0.5; el.style.setProperty('font-size', size + 'px', 'important');
     }
   }
-  function fitAll(root){ (root || document).querySelectorAll(SEL).forEach(el => { if (!el.closest('footer')) fit(el); }); }
+  function fitAll(root){ (root || document).querySelectorAll(SEL).forEach(el => { if (!el.closest('footer') && !el.closest('.article-body')) fit(el); }); }
   let t; const later = () => { clearTimeout(t); t = setTimeout(() => fitAll(), 120); };
   window.addEventListener('load', () => fitAll());
   window.addEventListener('resize', later);

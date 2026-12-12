@@ -7,7 +7,6 @@
   <meta name="description" content="บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด บริการตรวจสุขภาพครบวงจร ตรวจสุขภาพเคลื่อนที่ประจำปี ให้เช่ารถเอกซเรย์ดิจิตอล และจัดหาบุคลากรทางการแพทย์">
 
   <!-- Google Fonts: Prompt & Sarabun & Source Code Pro -->
-   <link href="img/logo.ico" rel="icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
@@ -453,27 +452,6 @@
     @media (max-width: 380px) {
       html { font-size: 14px; }
     }
-      /* ===== Map บนมือถือ: พอดีความกว้างจอ เห็นขอบซ้าย-ขวา ===== */
-@media (max-width: 767.98px) {
-  .map-frame {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    aspect-ratio: auto;      /* ยกเลิก 16/7 ที่ทำให้ความกว้างยืดตาม min-height */
-    height: 60vh;            /* สูงประมาณ 60% ของจอ */
-    min-height: 280px;
-    max-height: 460px;
-    border-radius: 1rem;
-    border: 1px solid #D9E5E2;
-  }
-  .map-frame iframe {
-    width: 100%;
-    height: 100%;
-  }
-  #map .btn {
-    width: 100%;             /* ปุ่ม "เปิดใน Google Maps" กว้างเท่าแผนที่ */
-  }
-}
     /* ===== Package slider (multi-card, auto) ===== */
     .pkg-slider{position:relative;padding:0 60px}
     .pkg-viewport{overflow:hidden;touch-action:pan-y}
@@ -560,11 +538,14 @@
             <a class="nav-link" href="price.html">อัตราค่าตรวจ</a>
           </li>
           <li class="nav-item">
+            <a class="nav-link" href="knowlage.html">ข้อควรรู้</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="contact.html">ติดต่อเรา</a>
           </li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a href="https://www.mobilecheckups2026.org/" target="_blank" class="btn btn-rb-primary w-100 w-lg-auto">
-              <i class="bi bi-telephone-outbound me-1"></i> ผลตรวจสุขภาพออนไลน์
+            <a href="tel:0989202270" class="btn btn-rb-primary w-100 w-lg-auto">
+              <i class="bi bi-telephone-outbound me-1"></i> โทร 098 920 2270
             </a>
           </li>
         </ul>
@@ -673,8 +654,7 @@
           <h5 class="mb-2">R&amp;B Medical Laboratory Co., Ltd.</h5>
           <p class="small mb-3" style="color: #94A3B8;">
             บริษัท อาร์แอนด์บี เมดิคอล แลบอราโทรี่ จำกัด<br>
-            ศูนย์ตรวจสุขภาพครบวงจร หน่วยตรวจสุขภาพเคลื่อนที่ รถเอกซเรย์ระบบดิจิตอล และจัดหาบุคลากรทางการแพทย์<br>
-            เลขประจำตัวผู้เสียภาษีอากร 3-5567-0174-0
+            ศูนย์ตรวจสุขภาพครบวงจร หน่วยตรวจสุขภาพเคลื่อนที่ รถเอกซเรย์ระบบดิจิตอล และจัดหาบุคลากรทางการแพทย์
           </p>
           <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-info"></i>125/39 หมู่บ้าน ศุภาลัยพาร์ควิลล์ รังสิต-คลอง4 หมู่ที่ 3 ต.บึงยี่โถ อ.ธัญบุรี จ.ปทุมธานี 12130</p>
           <p class="small mb-1"><i class="bi bi-telephone me-2 text-info"></i><a href="tel:0989202270" class="p-0">098 920 2270</a></p>
@@ -689,6 +669,7 @@
             <li><a href="index.html#packages">แพคเกจพิเศษ</a></li>
             <li><a href="about.html#process">ขั้นตอนการตรวจ 10 จุด</a></li>
             <li><a href="price.html">อัตราค่าตรวจทั้งหมด</a></li>
+            <li><a href="knowlage.html">ข้อควรรู้</a></li>
             <li><a href="contact.html">ติดต่อเรา</a></li>
           </ul>
         </div>
@@ -814,7 +795,7 @@ document.querySelectorAll('[id^="pkgModal"]').forEach(m=>{const car=document.get
       size -= 0.5; el.style.setProperty('font-size', size + 'px', 'important');
     }
   }
-  function fitAll(root){ (root || document).querySelectorAll(SEL).forEach(el => { if (!el.closest('footer')) fit(el); }); }
+  function fitAll(root){ (root || document).querySelectorAll(SEL).forEach(el => { if (!el.closest('footer') && !el.closest('.article-body')) fit(el); }); }
   let t; const later = () => { clearTimeout(t); t = setTimeout(() => fitAll(), 120); };
   window.addEventListener('load', () => fitAll());
   window.addEventListener('resize', later);
@@ -874,85 +855,6 @@ document.querySelectorAll('[id^="pkgModal"]').forEach(m=>{const car=document.get
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { busy = false; build(); }, 150); });
   build(); start();
 })();
-
-</script>
-<script>
-// ===== ส่งฟอร์มติดต่อไปยัง Google Apps Script =====
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbyII5MKxoo0iW8B8Kv_aHsCMdNuSyiLbQ23VqtQZK_c0Sj0opvP9noRT0Vcb_kD-5Xs/exec';
-
-(function () {
-  const form = document.getElementById('contactForm');
-  if (!form) return;
-
-  // ช่องกันบอท (ซ่อนจากผู้ใช้)
-  const hp = document.createElement('input');
-  hp.type = 'text'; hp.id = 'contactWebsite'; hp.tabIndex = -1; hp.autocomplete = 'off';
-  hp.setAttribute('aria-hidden', 'true');
-  hp.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
-  form.appendChild(hp);
-
-  // กล่องแจ้ง error
-  const errBox = document.createElement('div');
-  errBox.id = 'contactErrorAlert';
-  errBox.className = 'alert alert-danger mt-3 d-none mb-0';
-  errBox.setAttribute('role', 'alert');
-  document.getElementById('contactSuccessAlert').after(errBox);
-})();
-
-async function handleContactSubmit(e) {
-  e.preventDefault();
-  const form   = e.target;
-  const btn    = form.querySelector('button[type="submit"]');
-  const okBox  = document.getElementById('contactSuccessAlert');
-  const errBox = document.getElementById('contactErrorAlert');
-  const val = id => (document.getElementById(id)?.value || '').trim();
-
-  okBox.classList.add('d-none');
-  errBox.classList.add('d-none');
-
-  const showError = msg => {
-    errBox.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>' + msg;
-    errBox.classList.remove('d-none');
-  };
-
-  // ตรวจเบอร์โทรเบื้องต้น
-  const phoneDigits = val('contactPhone').replace(/[^0-9]/g, '');
-  if (phoneDigits.length < 9 || phoneDigits.length > 10) {
-    showError('กรุณาระบุเบอร์โทรศัพท์ให้ถูกต้อง');
-    document.getElementById('contactPhone').focus();
-    return;
-  }
-
-  const data = new URLSearchParams({
-    name:    val('contactName'),
-    phone:   val('contactPhone'),
-    company: val('contactCompany'),
-    service: val('contactService'),
-    message: val('contactMessage'),
-    website: val('contactWebsite'),
-    page:    location.href
-  });
-
-  const originalHTML = btn.innerHTML;
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>กำลังส่งข้อมูล...';
-
-  try {
-    const res  = await fetch(GAS_URL, { method: 'POST', body: data });
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || 'send_failed');
-
-    okBox.classList.remove('d-none');
-    form.reset();
-    okBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  } catch (err) {
-    console.error(err);
-    showError('ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือโทร <a href="tel:0989202270" class="alert-link">098 920 2270</a>');
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = originalHTML;
-  }
-}
 </script>
 </body>
 </html>
